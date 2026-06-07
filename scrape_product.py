@@ -91,7 +91,9 @@ def scrape(product_url):
                 prod_page.description_tab.click()
                 page.wait_for_timeout(1000)
             description = prod_page.product_description.inner_text().strip()
-            print(f"  > Description: Found ({len(description)} characters)")
+            # Replace newlines with <br> to prevent Excel from creating new rows
+            description = description.replace('\r\n', '<br>').replace('\n', '<br>').replace('\r', '<br>')
+            print(f"  > Description: Found and reformatted ({len(description)} characters)")
         except:
             print("  [WARNING] Description not found.")
             description = "Not found"
