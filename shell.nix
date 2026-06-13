@@ -5,6 +5,9 @@ pkgs.mkShell {
     pkgs.python3
     pkgs.python3Packages.pytest
     pkgs.python3Packages.pytest-playwright
+    pkgs.python3Packages.openpyxl
+    pkgs.python3Packages.requests
+    pkgs.python3Packages.python-dotenv
     pkgs.playwright-driver
   ];
 
